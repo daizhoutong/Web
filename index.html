@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConfMux-DTA | Confidence-Aware Drug-Target Affinity Prediction</title>
+  <meta name="description" content="ConfMux-DTA is a confidence-aware unified multi-affinity regression framework for large-scale drug-target binding prediction across IC50, Ki, and Kd endpoints.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header" data-header>
+    <a class="brand" href="#top" aria-label="ConfMux-DTA home">
+      <span class="brand-mark"></span>
+      <span>ConfMux-DTA</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#framework">Framework</a>
+      <a href="#performance">Performance</a>
+      <a href="#confidence">Confidence</a>
+      <a href="#evaluation">Evaluation</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/confmux-hero.png" alt="Scientific visualization of molecular fragments, protein sequences, sparse vectors, and confidence curves flowing into a prediction dashboard.">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Confidence-aware unified multi-affinity regression</p>
+        <h1 id="hero-title">ConfMux-DTA</h1>
+        <p class="hero-copy">
+          A scalable sequence-only framework for drug-target affinity prediction that jointly models IC50, Ki, and Kd measurements in one shared pX space, with calibrated uncertainty for practical screening.
+        </p>
+        <div class="hero-actions" aria-label="Page actions">
+          <a class="button primary" href="#framework">Explore framework</a>
+          <a class="button secondary" href="#performance">View results</a>
+        </div>
+      </div>
+      <div class="hero-strip" aria-label="Key capabilities">
+        <span>IC50 / Ki / Kd</span>
+        <span>Sequence-only inputs</span>
+        <span>Calibrated intervals</span>
+        <span>Million-record scale</span>
+      </div>
+    </section>
+
+    <section class="intro-band">
+      <div class="intro-text">
+        <p>
+          ConfMux-DTA was designed for screening settings where point predictions alone are not enough. It keeps endpoint identity inside a unified model, predicts affinity-oriented outputs through one deployment pipeline, and attaches confidence signals that support explicit coverage-accuracy trade-offs.
+        </p>
+      </div>
+      <div class="quick-stats" aria-label="Headline internal evaluation metrics">
+        <div>
+          <strong>0.814</strong>
+          <span>Overall R2</span>
+        </div>
+        <div>
+          <strong>0.665</strong>
+          <span>RMSE</span>
+        </div>
+        <div>
+          <strong>0.869</strong>
+          <span>Concordance index</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="framework">
+      <div class="section-kicker">Unified modeling</div>
+      <div class="section-heading">
+        <h2>One model, three affinity endpoints.</h2>
+        <p>
+          Instead of maintaining separate endpoint-specific predictors, ConfMux-DTA learns shared molecular and target representations while preserving the requested measurement type.
+        </p>
+      </div>
+      <div class="workflow" aria-label="ConfMux-DTA workflow">
+        <article class="step-card">
+          <span class="step-index">01</span>
+          <h3>Sequence inputs</h3>
+          <p>Uses SMILES strings and protein sequences, avoiding required structural or multimodal features.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-index">02</span>
+          <h3>BPE tokenization</h3>
+          <p>Builds subword tokens for compounds and targets, then converts them into sparse vector features.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-index">03</span>
+          <h3>Endpoint identity</h3>
+          <p>Concatenates IC50, Ki, or Kd one-hot affinity-type features with shared sequence-derived vectors.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-index">04</span>
+          <h3>LightGBM regression</h3>
+          <p>Produces pIC50-, pKi-, or pKd-oriented outputs in a single scalable deployment pipeline.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="split-band" id="performance">
+      <div>
+        <div class="section-kicker">Internal random-split evaluation</div>
+        <h2>High-throughput accuracy with practical ranking utility.</h2>
+        <p>
+          The unified model achieved strong regression and ranking behavior while preserving a single framework for heterogeneous affinity records.
+        </p>
+      </div>
+      <div class="metric-grid">
+        <article class="metric-card">
+          <span>R2</span>
+          <strong>0.814</strong>
+          <p>Overall explained variance across the unified pX training space.</p>
+        </article>
+        <article class="metric-card">
+          <span>RMSE</span>
+          <strong>0.665</strong>
+          <p>Error scale in pX units for point prediction quality.</p>
+        </article>
+        <article class="metric-card">
+          <span>CI</span>
+          <strong>0.869</strong>
+          <p>Concordance index for affinity ranking performance.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section confidence" id="confidence">
+      <div class="section-kicker">Confidence-aware screening</div>
+      <div class="section-heading">
+        <h2>Predictions that say how much to trust them.</h2>
+        <p>
+          ConfMux-DTA goes beyond a single affinity score by returning uncertainty estimates, calibrated intervals, and probability-style confidence outputs for each drug-target pair.
+        </p>
+      </div>
+      <div class="confidence-panel">
+        <div class="interval-chart" aria-label="Illustrative calibrated prediction interval chart">
+          <div class="chart-line wide"></div>
+          <div class="chart-line medium"></div>
+          <div class="chart-line tight"></div>
+          <div class="chart-point p1"></div>
+          <div class="chart-point p2"></div>
+          <div class="chart-point p3"></div>
+        </div>
+        <div class="confidence-copy">
+          <h3>Built for selective screening</h3>
+          <p>
+            Users can prioritize high-confidence pairs, reserve uncertain cases for follow-up, and tune coverage against accuracy according to the screening objective.
+          </p>
+          <ul>
+            <li>Per-pair uncertainty estimates</li>
+            <li>Calibrated prediction intervals</li>
+            <li>Probability-style confidence outputs</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="evaluation">
+      <div class="section-kicker">External and cold-start evaluation</div>
+      <div class="section-heading">
+        <h2>Utility under dataset shift, with honest limits.</h2>
+        <p>
+          External evaluation showed preserved practical usefulness, while cold-start analysis highlighted target-side extrapolation as the hardest generalization setting.
+        </p>
+      </div>
+      <div class="evaluation-grid">
+        <article class="eval-card">
+          <strong>90.0%</strong>
+          <span>DAVIS samples within 1.0 pX absolute error</span>
+        </article>
+        <article class="eval-card">
+          <strong>78.3%</strong>
+          <span>Temporal BindingDB samples within 1.0 pX absolute error</span>
+        </article>
+        <article class="eval-card emphasis">
+          <strong>Cold start</strong>
+          <span>Target-side extrapolation remains substantially more challenging than compound-side or pair-level generalization.</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing-band">
+      <div>
+        <p class="eyebrow">Scalable foundation for affinity prioritization</p>
+        <h2>Deploy one confidence-aware pipeline for large-scale drug discovery screening.</h2>
+      </div>
+      <a class="button primary" href="#top">Back to top</a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
